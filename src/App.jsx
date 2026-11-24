@@ -552,11 +552,14 @@ const SECTION_FIELDS = {
   'termsOfService.contact': {
     type: 'object',
     objectFields: [
-      { key: 'label', label: 'Compliance Desk Box Heading', type: 'text' },
-      { key: 'deskDescription', label: 'Desk Description', type: 'textarea' },
-      { key: 'contactEmail', label: 'Legal Counsel Email', type: 'text' },
-      { key: 'securityEmail', label: 'Security & Incident Desk Email', type: 'text' },
-      { key: 'officeTitle', label: 'Office / Department Title', type: 'text' },
+      { key: 'officeTitle', label: 'Office / Department Title (Top Header)', type: 'text' },
+      { key: 'companyName', label: 'Company Name', type: 'text' },
+      { key: 'campus', label: 'Campus / Facility Name', type: 'text' },
+      { key: 'address', label: 'Registered Address', type: 'text' },
+      { key: 'contactEmail', label: 'Legal Counsel Email (LEGAL COUNSEL DESK)', type: 'text' },
+      { key: 'securityEmail', label: 'Security & Incident Desk Email (SECURITY & INCIDENT DESK)', type: 'text' },
+      { key: 'label', label: 'Compliance Desk Heading (Sidebar Box)', type: 'text' },
+      { key: 'deskDescription', label: 'Compliance Desk Description', type: 'textarea' },
     ],
   },
 }
@@ -841,9 +844,14 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
         } else if (section === 'termsOfService' && field === 'contact') {
           const existingContact = pageData.contact || defaultPageData.contact || {}
           rawData = {
+            officeTitle: existingContact.officeTitle || 'Office of General Counsel & Regulatory Affairs',
+            companyName: existingContact.companyName || 'UandWe Labs Private Limited',
+            campus: existingContact.campus || 'Advanced Hardware & Physical AI Campus',
+            address: existingContact.address || 'Bengaluru, Karnataka 560001, Republic of India',
+            contactEmail: existingContact.contactEmail || pageData.contactEmail || 'legal@uandwelabs.com',
+            securityEmail: existingContact.securityEmail || 'security@uandwelabs.com',
             label: existingContact.label || 'Compliance Desk',
             deskDescription: existingContact.deskDescription || 'Questions regarding master enterprise agreements (MSA) or custom hardware SLAs:',
-            contactEmail: existingContact.contactEmail || pageData.contactEmail || 'legal@uandwelabs.com',
             ...existingContact,
           }
         } else if (field === 'cta') {
@@ -1528,6 +1536,18 @@ export default function App() {
       }
       if (section === 'termsOfService' && field === 'contact') {
         if (data?.contactEmail) pageObj.contactEmail = data.contactEmail
+        if (Array.isArray(pageObj.articles)) {
+          pageObj.articles = pageObj.articles.map((art) => {
+            if (art.id === 'legal-desk') {
+              return {
+                ...art,
+                contactEmail: data.contactEmail || art.contactEmail,
+                securityEmail: data.securityEmail || art.securityEmail,
+              }
+            }
+            return art
+          })
+        }
       }
 
       // Synchronize home.beliefs title with title1 and title2
