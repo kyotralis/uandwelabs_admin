@@ -1679,6 +1679,24 @@ export default function App() {
         >
           <RefreshCw size={12} />
         </button>
+
+        <div className="h-4 w-px bg-neutral-700 mx-1 hidden sm:block" />
+        <span className="text-neutral-400 font-mono hidden sm:inline">Page:</span>
+        <select
+          value={activePath}
+          onChange={(e) => navigateIframe(e.target.value)}
+          className="bg-neutral-800 border border-neutral-700 text-neutral-200 text-xs rounded-lg px-2 py-1 focus:outline-none focus:border-white font-mono cursor-pointer"
+        >
+          <option value="/">Home</option>
+          <option value="/ananda">Ananda</option>
+          <option value="/dara">Dara</option>
+          <option value="/aura">Aura</option>
+          <option value="/blogs">Blogs</option>
+          <option value="/about">About Us</option>
+          <option value="/careers">Careers</option>
+          <option value="/terms">Terms of Service</option>
+          <option value="/privacy">Privacy Policy</option>
+        </select>
       </div>
 
       {/* Discreet Exit Admin Button */}
