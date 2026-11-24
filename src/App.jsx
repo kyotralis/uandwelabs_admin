@@ -37,10 +37,11 @@ const SECTION_FIELDS = {
   'home.beliefs': {
     type: 'object',
     objectFields: [
-      { key: 'badge', label: 'Badge', type: 'text' },
-      { key: 'title', label: 'Section Title', type: 'text' },
-      { key: 'subtitle', label: 'Subtitle', type: 'text' },
-      { key: 'intro', label: 'Introduction', type: 'textarea' },
+      { key: 'title', label: 'Full Section Title (e.g. What We Believe In)', type: 'text' },
+      { key: 'title1', label: 'Headline Line 1 (e.g. What We)', type: 'text' },
+      { key: 'title2', label: 'Headline Line 2 (e.g. Believe In)', type: 'text' },
+      { key: 'subtitle', label: 'Subtitle (e.g. Core Engineering Principles)', type: 'text' },
+      { key: 'intro', label: 'Introduction Paragraph', type: 'textarea' },
     ],
     arrayKey: 'items',
     itemFields: [
@@ -1527,6 +1528,23 @@ export default function App() {
       }
       if (section === 'termsOfService' && field === 'contact') {
         if (data?.contactEmail) pageObj.contactEmail = data.contactEmail
+      }
+
+      // Synchronize home.beliefs title with title1 and title2
+      if (section === 'home' && field === 'beliefs') {
+        if (data?.title && (!data?.title1 || !data?.title2)) {
+          const parts = data.title.trim().split(' ')
+          if (parts.length > 2) {
+            data.title1 = parts.slice(0, 2).join(' ')
+            data.title2 = parts.slice(2).join(' ')
+          } else if (parts.length === 2) {
+            data.title1 = parts[0]
+            data.title2 = parts[1]
+          } else {
+            data.title1 = data.title
+            data.title2 = ''
+          }
+        }
       }
 
       // Synchronize Aura Board between home and aura
