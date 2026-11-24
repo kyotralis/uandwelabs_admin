@@ -801,7 +801,7 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
         if (section === 'settings' && field === 'header') {
           const existingHeader = pageData.header || defaultPageData.header || {}
           rawData = {
-            logo: existingHeader.logo || pageData.logo || '/assets/logo.webp',
+            logo: existingHeader.logo || pageData.logo || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795433842/uandwelabs/cms/uandwe_logo_1795433840415.png',
             companyName: existingHeader.companyName || pageData.companyName || 'UANDWE Labs',
             regionText: existingHeader.regionText || 'India',
             signInText: existingHeader.signInText || 'Sign In',
@@ -815,7 +815,7 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
           const existingSettings = pageData || defaultPageData || {}
           const existingFooter = existingSettings.footer || {}
           rawData = {
-            logo: existingFooter.logo || existingSettings.logo || '/assets/logo.webp',
+            logo: existingFooter.logo || existingSettings.logo || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795433842/uandwelabs/cms/uandwe_logo_1795433840415.png',
             companyName: existingFooter.companyName || existingSettings.companyName || 'UANDWE Labs',
             footerTagline: existingFooter.footerTagline || existingSettings.footerTagline || '',
             copyrightText: existingFooter.copyrightText || existingSettings.copyrightText || '© 2026 uandwelabs. All rights reserved.',
