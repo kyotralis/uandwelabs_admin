@@ -1552,7 +1552,7 @@ export default function App() {
 
       // Synchronize home.beliefs title with title1 and title2
       if (section === 'home' && field === 'beliefs') {
-        if (data?.title && (!data?.title1 || !data?.title2)) {
+        if (data?.title) {
           const parts = data.title.trim().split(' ')
           if (parts.length > 2) {
             data.title1 = parts.slice(0, 2).join(' ')
