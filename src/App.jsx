@@ -37,11 +37,10 @@ const SECTION_FIELDS = {
   'home.beliefs': {
     type: 'object',
     objectFields: [
-      { key: 'title', label: 'Full Section Title (e.g. What We Believe In)', type: 'text' },
-      { key: 'title1', label: 'Headline Line 1 (e.g. What We)', type: 'text' },
-      { key: 'title2', label: 'Headline Line 2 (e.g. Believe In)', type: 'text' },
-      { key: 'subtitle', label: 'Subtitle (e.g. Core Engineering Principles)', type: 'text' },
-      { key: 'intro', label: 'Introduction Paragraph', type: 'textarea' },
+      { key: 'title1', label: 'Headline Line 1 (e.g. WHAT WE)', type: 'text' },
+      { key: 'title2', label: 'Headline Line 2 (e.g. BELIEVE IN)', type: 'text' },
+      { key: 'subtitle', label: 'Sub-headline (e.g. CORE ENGINEERING PRINCIPLES)', type: 'text' },
+      { key: 'intro', label: 'Introductory Statement', type: 'textarea' },
     ],
     arrayKey: 'items',
     itemFields: [
@@ -552,14 +551,9 @@ const SECTION_FIELDS = {
   'termsOfService.contact': {
     type: 'object',
     objectFields: [
-      { key: 'officeTitle', label: 'Office / Department Title (Top Header)', type: 'text' },
-      { key: 'companyName', label: 'Company Name', type: 'text' },
-      { key: 'campus', label: 'Campus / Facility Name', type: 'text' },
-      { key: 'address', label: 'Registered Address', type: 'text' },
-      { key: 'contactEmail', label: 'Legal Counsel Email (LEGAL COUNSEL DESK)', type: 'text' },
-      { key: 'securityEmail', label: 'Security & Incident Desk Email (SECURITY & INCIDENT DESK)', type: 'text' },
-      { key: 'label', label: 'Compliance Desk Heading (Sidebar Box)', type: 'text' },
-      { key: 'deskDescription', label: 'Compliance Desk Description', type: 'textarea' },
+      { key: 'label', label: 'Compliance Desk Heading', type: 'text' },
+      { key: 'deskDescription', label: 'Desk Description', type: 'textarea' },
+      { key: 'contactEmail', label: 'Compliance Desk Email', type: 'text' },
     ],
   },
 }
@@ -834,6 +828,16 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
             officeAddress: existingFooter.officeAddress || existingSettings.officeAddress || '',
             ...existingFooter,
           }
+        } else if (section === 'home' && field === 'beliefs') {
+          const existingBeliefs = pageData.beliefs || defaultPageData.beliefs || {}
+          rawData = {
+            title1: existingBeliefs.title1 || (existingBeliefs.title ? existingBeliefs.title.split(' ').slice(0, 2).join(' ') : 'What We'),
+            title2: existingBeliefs.title2 || (existingBeliefs.title ? existingBeliefs.title.split(' ').slice(2).join(' ') : 'Believe In'),
+            subtitle: existingBeliefs.subtitle || 'Core Engineering Principles',
+            intro: existingBeliefs.intro || existingBeliefs.desc || existingBeliefs.description || 'Great products begin with clear thinking, purposeful design, and an uncompromising commitment to getting the details right. At UANDWE Labs, we build technology that endures.',
+            items: existingBeliefs.items || defaultPageData.beliefs?.items || [],
+            ...existingBeliefs,
+          }
         } else if (section === 'privacyPolicy' && field === 'contact') {
           const existingContact = pageData.contact || defaultPageData.contact || {}
           rawData = {
@@ -844,14 +848,9 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
         } else if (section === 'termsOfService' && field === 'contact') {
           const existingContact = pageData.contact || defaultPageData.contact || {}
           rawData = {
-            officeTitle: existingContact.officeTitle || 'Office of General Counsel & Regulatory Affairs',
-            companyName: existingContact.companyName || 'UandWe Labs Private Limited',
-            campus: existingContact.campus || 'Advanced Hardware & Physical AI Campus',
-            address: existingContact.address || 'Bengaluru, Karnataka 560001, Republic of India',
-            contactEmail: existingContact.contactEmail || pageData.contactEmail || 'legal@uandwelabs.com',
-            securityEmail: existingContact.securityEmail || 'security@uandwelabs.com',
             label: existingContact.label || 'Compliance Desk',
             deskDescription: existingContact.deskDescription || 'Questions regarding master enterprise agreements (MSA) or custom hardware SLAs:',
+            contactEmail: existingContact.contactEmail || pageData.contactEmail || 'legal@uandwelabs.com',
             ...existingContact,
           }
         } else if (field === 'cta') {
@@ -1536,34 +1535,12 @@ export default function App() {
       }
       if (section === 'termsOfService' && field === 'contact') {
         if (data?.contactEmail) pageObj.contactEmail = data.contactEmail
-        if (Array.isArray(pageObj.articles)) {
-          pageObj.articles = pageObj.articles.map((art) => {
-            if (art.id === 'legal-desk') {
-              return {
-                ...art,
-                contactEmail: data.contactEmail || art.contactEmail,
-                securityEmail: data.securityEmail || art.securityEmail,
-              }
-            }
-            return art
-          })
-        }
       }
 
       // Synchronize home.beliefs title with title1 and title2
       if (section === 'home' && field === 'beliefs') {
-        if (data?.title) {
-          const parts = data.title.trim().split(' ')
-          if (parts.length > 2) {
-            data.title1 = parts.slice(0, 2).join(' ')
-            data.title2 = parts.slice(2).join(' ')
-          } else if (parts.length === 2) {
-            data.title1 = parts[0]
-            data.title2 = parts[1]
-          } else {
-            data.title1 = data.title
-            data.title2 = ''
-          }
+        if (data?.title1 || data?.title2) {
+          data.title = `${data.title1 || ''} ${data.title2 || ''}`.trim()
         }
       }
 
