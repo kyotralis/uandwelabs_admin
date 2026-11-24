@@ -82,7 +82,7 @@ export async function fetchCms() {
         cacheCmsLocally(merged)
         return { success: true, data: merged, source: json.source }
       }
-    } catch {}
+    } catch { }
   }
 
   return { success: !!localCached, data: baseSeed }
@@ -98,7 +98,7 @@ export async function saveCms(data, passcode = 'uandwe2026') {
       const ch = new BroadcastChannel(BROADCAST_CHANNEL)
       ch.postMessage({ type: 'CMS_SYNC', data })
       ch.close()
-    } catch {}
+    } catch { }
   }
 
   // 3. Persist directly to backend database (try proxy and direct)
