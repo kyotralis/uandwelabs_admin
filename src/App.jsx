@@ -1,13 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import {
   Save,
-  RotateCcw,
-  Eye,
-  EyeOff,
-  CheckCircle2,
-  AlertCircle,
   Lock,
-  Unlock,
   X,
   Plus,
   Trash2,
@@ -15,8 +9,6 @@ import {
   Image as ImageIcon,
   ChevronUp,
   ChevronDown,
-  Monitor,
-  Smartphone,
   ExternalLink,
   Copy,
   LogOut,
