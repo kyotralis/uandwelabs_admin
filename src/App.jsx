@@ -499,6 +499,7 @@ const SECTION_FIELDS = {
       { key: 'content', label: 'Article Content (paragraphs)', type: 'textarea' },
       { key: 'bulletPoints', label: 'Sub-clauses / Bullet Points (one per line)', type: 'textarea' },
       { key: 'contactEmail', label: 'Legal Contact Email (optional)', type: 'text' },
+      { key: 'securityEmail', label: 'Security & Incident Desk Email (optional)', type: 'text' },
     ],
   },
 
@@ -552,7 +553,9 @@ const SECTION_FIELDS = {
     objectFields: [
       { key: 'label', label: 'Compliance Desk Box Heading', type: 'text' },
       { key: 'deskDescription', label: 'Desk Description', type: 'textarea' },
-      { key: 'contactEmail', label: 'Compliance Desk Email', type: 'text' },
+      { key: 'contactEmail', label: 'Legal Counsel Email', type: 'text' },
+      { key: 'securityEmail', label: 'Security & Incident Desk Email', type: 'text' },
+      { key: 'officeTitle', label: 'Office / Department Title', type: 'text' },
     ],
   },
 }
