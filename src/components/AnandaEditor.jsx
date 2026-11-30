@@ -44,6 +44,7 @@ export default function AnandaEditor({ cms, setCms, onOpenMediaPicker }) {
 
   const heroSlides = ananda.heroSlides || []
   const features = ananda.features || []
+  const duality = ananda.duality || {}
   const testimonials = ananda.testimonials || []
   const mosaicStudies = ananda.mosaicStudies || []
   const cta = ananda.cta || {}
@@ -164,6 +165,65 @@ export default function AnandaEditor({ cms, setCms, onOpenMediaPicker }) {
                   className="w-full bg-neutral-900 border border-neutral-700 rounded-xl p-2 text-xs text-neutral-200 leading-relaxed"
                 />
               </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 2B. RESIDENTIAL & COMMERCIAL PHYSICS SWITCHER (2x2 GRID) */}
+      <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6">
+        <div className="pb-4 border-b border-neutral-800">
+          <h2 className="text-lg font-bold text-white flex items-center gap-2">
+            <Image className="w-5 h-5 text-neutral-400" />
+            <span>Residential &amp; Commercial Physics Switcher</span>
+          </h2>
+          <p className="text-xs text-neutral-400">Toggle labels and the 4 simulation photos (Solar, Earthquake, Windflow, Flood) for Residential Living and Commercial Scale.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 rounded-2xl bg-neutral-950 border border-neutral-800">
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Residential Toggle Label (Left)</label>
+            <input
+              type="text"
+              value={duality.residentialLabel ?? 'Residential Living'}
+              onChange={(e) => updateNestedField('duality', 'residentialLabel', e.target.value)}
+              className="w-full bg-neutral-900 border border-neutral-700 rounded-xl p-2.5 text-xs text-white font-bold"
+            />
+          </div>
+          <div className="p-4 rounded-2xl bg-neutral-950 border border-neutral-800">
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Commercial Toggle Label (Right)</label>
+            <input
+              type="text"
+              value={duality.commercialLabel ?? 'Commercial Scale'}
+              onChange={(e) => updateNestedField('duality', 'commercialLabel', e.target.value)}
+              className="w-full bg-neutral-900 border border-neutral-700 rounded-xl p-2.5 text-xs text-white font-bold"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[
+            { key: 'resSolarImage', title: 'Residential — Solar & Shadow', fallback: 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505958/uandwelabs/cms/Golden_Hour_Urban_Shadow_Analysis_1795505957033.jpg' },
+            { key: 'resEarthquakeImage', title: 'Residential — Earthquake', fallback: '/Residential Neighborhood Earthquake Simulation.jpg' },
+            { key: 'resWindImage', title: 'Residential — Windflow CFD', fallback: 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505912/uandwelabs/cms/Aerial_Windflow_Over_Residential_Park_1795505909461.jpg' },
+            { key: 'resFloodImage', title: 'Residential — Storm Flood', fallback: 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505968/uandwelabs/cms/Storm-Flooded_Residential_Neighborhood_1795505967704.jpg' },
+            { key: 'commSolarImage', title: 'Commercial — Solar & Shadow', fallback: 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505964/uandwelabs/cms/Modern_Campus_Plaza_with_Dramatic_Shadows_1795505963123.jpg' },
+            { key: 'commEarthquakeImage', title: 'Commercial — Earthquake', fallback: '/Commercial Campus Earthquake Simulation.jpg' },
+            { key: 'commWindImage', title: 'Commercial — Airflow CFD', fallback: 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505913/uandwelabs/cms/Airflow_Streamlines_Across_a_Modern_Campus_1795505912741.jpg' },
+            { key: 'commFloodImage', title: 'Commercial — Flood Hydrology', fallback: 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505966/uandwelabs/cms/Rainy_Corporate_Plaza_Flood_Model_1795505965666.jpg' },
+          ].map((slot) => (
+            <div key={slot.key} className="p-4 rounded-2xl bg-neutral-950 border border-neutral-800 space-y-2.5">
+              <label className="text-[10px] uppercase font-bold text-neutral-400 block">{slot.title}</label>
+              <div className="aspect-[16/10] rounded-xl overflow-hidden border border-neutral-700 bg-neutral-800">
+                <img src={duality[slot.key] || slot.fallback} alt={slot.title} className="w-full h-full object-cover" />
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenMediaPicker((newPath) => updateNestedField('duality', slot.key, newPath))}
+                className="w-full py-2 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-bold transition-colors cursor-pointer"
+              >
+                Change Photo
+              </button>
             </div>
           ))}
         </div>
