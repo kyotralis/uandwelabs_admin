@@ -285,7 +285,7 @@ export default function AuraEditor({ cms, setCms, onOpenMediaPicker }) {
             <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Background Artwork</label>
             <div className="flex items-center gap-3">
               <div className="w-20 h-12 rounded-xl overflow-hidden border border-neutral-700 bg-neutral-800 shrink-0">
-                <img src={security.image || '/hero_aura_highway_lpr.jpg'} alt="" className="w-full h-full object-cover" />
+                <img src={security.image || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795433127/uandwelabs/cms/hero_aura_highway_lpr_1795433125508.jpg'} alt="" className="w-full h-full object-cover" />
               </div>
               <input
                 type="text"
@@ -389,7 +389,7 @@ export default function AuraEditor({ cms, setCms, onOpenMediaPicker }) {
             <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Artwork Photo</label>
             <div className="flex items-center gap-3">
               <div className="w-20 h-12 rounded-xl overflow-hidden border border-neutral-700 bg-neutral-800 shrink-0">
-                <img src={purpose.image || '/aura_biomimetic_node.jpg'} alt="" className="w-full h-full object-cover" />
+                <img src={purpose.image || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795433125/uandwelabs/cms/aura_biomimetic_node_1795433123452.jpg'} alt="" className="w-full h-full object-cover" />
               </div>
               <input
                 type="text"
