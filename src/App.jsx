@@ -282,6 +282,21 @@ const SECTION_FIELDS = {
       { key: 'desc', label: 'Description', type: 'textarea' },
     ],
   },
+  'ananda.duality': {
+    type: 'object',
+    objectFields: [
+      { key: 'residentialLabel', label: 'Residential Toggle Label', type: 'text' },
+      { key: 'commercialLabel', label: 'Commercial Toggle Label', type: 'text' },
+      { key: 'resSolarImage', label: 'Residential: Solar & Shadow Photo', type: 'image' },
+      { key: 'resEarthquakeImage', label: 'Residential: Earthquake Simulation Photo', type: 'image' },
+      { key: 'resWindImage', label: 'Residential: Windflow CFD Photo', type: 'image' },
+      { key: 'resFloodImage', label: 'Residential: Storm Flood Photo', type: 'image' },
+      { key: 'commSolarImage', label: 'Commercial: Solar & Shadow Photo', type: 'image' },
+      { key: 'commEarthquakeImage', label: 'Commercial: Earthquake Simulation Photo', type: 'image' },
+      { key: 'commWindImage', label: 'Commercial: Airflow CFD Photo', type: 'image' },
+      { key: 'commFloodImage', label: 'Commercial: Flood Hydrology Photo', type: 'image' },
+    ],
+  },
   'ananda.testimonials': {
     type: 'array',
     itemFields: [
@@ -799,10 +814,25 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
           }
         }
 
-        if (section === 'settings' && field === 'header') {
-          const existingHeader = pageData.header || defaultPageData.header || {}
+        if (section === 'ananda' && field === 'duality') {
+          const existingDuality = pageData.duality || defaultPageData.duality || {}
           rawData = {
-            logo: existingHeader.logo || pageData.logo || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505972/uandwelabs/cms/logo_1795505971242.png',
+            residentialLabel: existingDuality.residentialLabel || 'Residential Living',
+            commercialLabel: existingDuality.commercialLabel || 'Commercial Scale',
+            resSolarImage: existingDuality.resSolarImage || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505958/uandwelabs/cms/Golden_Hour_Urban_Shadow_Analysis_1795505957033.jpg',
+            resEarthquakeImage: existingDuality.resEarthquakeImage || '/Residential Neighborhood Earthquake Simulation.jpg',
+            resWindImage: existingDuality.resWindImage || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505912/uandwelabs/cms/Aerial_Windflow_Over_Residential_Park_1795505909461.jpg',
+            resFloodImage: existingDuality.resFloodImage || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505968/uandwelabs/cms/Storm-Flooded_Residential_Neighborhood_1795505967704.jpg',
+            commSolarImage: existingDuality.commSolarImage || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505964/uandwelabs/cms/Modern_Campus_Plaza_with_Dramatic_Shadows_1795505963123.jpg',
+            commEarthquakeImage: existingDuality.commEarthquakeImage || '/Commercial Campus Earthquake Simulation.jpg',
+            commWindImage: existingDuality.commWindImage || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505913/uandwelabs/cms/Airflow_Streamlines_Across_a_Modern_Campus_1795505912741.jpg',
+            commFloodImage: existingDuality.commFloodImage || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505966/uandwelabs/cms/Rainy_Corporate_Plaza_Flood_Model_1795505965666.jpg',
+            ...existingDuality,
+          }
+        } else if (section === 'settings' && field === 'header') {
+          const existingHeader = pageData.header || defaultPageData.header || {}
+          const brandLogo = 'https://res.cloudinary.com/fukpn05e/image/upload/v1795773856/uandwelabs/cms/uandwe_logo_1795773854042.png'
+          rawData = {
             companyName: existingHeader.companyName || pageData.companyName || 'UANDWE Labs',
             regionText: existingHeader.regionText || 'India',
             signInText: existingHeader.signInText || 'Sign In',
@@ -811,12 +841,13 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
             navAbout: existingHeader.navAbout || 'About Us',
             navCareers: existingHeader.navCareers || 'Careers',
             ...existingHeader,
+            logo: (existingHeader.logo && !/logo_1795505971242|UandWe_Labs_logo_transparent_corners/i.test(existingHeader.logo)) ? existingHeader.logo : brandLogo,
           }
         } else if (section === 'settings' && field === 'footer') {
           const existingSettings = pageData || defaultPageData || {}
           const existingFooter = existingSettings.footer || {}
+          const brandLogo = 'https://res.cloudinary.com/fukpn05e/image/upload/v1795773856/uandwelabs/cms/uandwe_logo_1795773854042.png'
           rawData = {
-            logo: existingFooter.logo || existingSettings.logo || 'https://res.cloudinary.com/fukpn05e/image/upload/v1795505972/uandwelabs/cms/logo_1795505971242.png',
             companyName: existingFooter.companyName || existingSettings.companyName || 'UANDWE Labs',
             footerTagline: existingFooter.footerTagline || existingSettings.footerTagline || '',
             copyrightText: existingFooter.copyrightText || existingSettings.copyrightText || '© 2026 uandwelabs. All rights reserved.',
@@ -827,6 +858,7 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
             contactPhone: existingFooter.contactPhone || existingSettings.contactPhone || '',
             officeAddress: existingFooter.officeAddress || existingSettings.officeAddress || '',
             ...existingFooter,
+            logo: (existingFooter.logo && !/logo_1795505971242|UandWe_Labs_logo_transparent_corners/i.test(existingFooter.logo)) ? existingFooter.logo : brandLogo,
           }
         } else if (section === 'home' && field === 'beliefs') {
           const existingBeliefs = pageData.beliefs || defaultPageData.beliefs || {}
@@ -1738,9 +1770,14 @@ export default function App() {
       <div className="min-h-screen bg-neutral-950 flex items-center justify-center font-['Inter']">
         <div className="w-full max-w-sm mx-4">
           <div className="text-center mb-8">
-            <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Lock size={22} className="text-black" />
-            </div>
+            <img
+              src="/logo.webp"
+              alt="UandWe Labs"
+              onError={(e) => {
+                e.currentTarget.src = 'https://res.cloudinary.com/fukpn05e/image/upload/v1795773856/uandwelabs/cms/uandwe_logo_1795773854042.png'
+              }}
+              className="w-16 h-16 rounded-2xl object-contain mx-auto mb-4 shadow-lg"
+            />
             <h1 className="text-2xl font-semibold text-white">UandWe Labs Admin</h1>
             <p className="text-sm text-neutral-400 mt-2">Enter admin passcode to unlock the Visual Live Website Editor.</p>
           </div>
@@ -1758,9 +1795,10 @@ export default function App() {
             {authError && <p className="text-red-400 text-xs">{authError}</p>}
             <button
               onClick={handleLogin}
-              className="w-full py-3 bg-white hover:bg-neutral-200 text-black text-sm font-semibold rounded-xl transition-colors cursor-pointer"
+              className="w-full py-3 bg-white hover:bg-neutral-200 text-black text-sm font-semibold rounded-xl transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
             >
-              Unlock Admin
+              <Lock size={15} />
+              <span>Unlock Admin</span>
             </button>
           </div>
         </div>
@@ -1789,6 +1827,14 @@ export default function App() {
 
       {/* Floating Website Preview URL Controller */}
       <div className="fixed bottom-4 left-4 z-40 flex items-center gap-2 p-1.5 px-3 rounded-full bg-neutral-900/90 hover:bg-neutral-900 text-neutral-300 border border-neutral-700/80 shadow-2xl backdrop-blur-md text-xs">
+        <img
+          src="/logo.webp"
+          alt="UandWe Labs"
+          onError={(e) => {
+            e.currentTarget.src = 'https://res.cloudinary.com/fukpn05e/image/upload/v1795773856/uandwelabs/cms/uandwe_logo_1795773854042.png'
+          }}
+          className="w-5 h-5 rounded-md object-contain shrink-0"
+        />
         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
         <span className="text-neutral-400 font-mono hidden md:inline">Website:</span>
         <span className="font-mono text-neutral-200 max-w-[200px] truncate" title={frontendBaseUrl}>
