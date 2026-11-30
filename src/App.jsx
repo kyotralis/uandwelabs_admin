@@ -491,6 +491,9 @@ const SECTION_FIELDS = {
       { key: 'title', label: 'Section Title', type: 'text' },
       { key: 'content', label: 'Policy Content (paragraphs)', type: 'textarea' },
       { key: 'bulletPoints', label: 'Clauses / Bullet Points (one per line)', type: 'textarea' },
+      { key: 'officeHeading', label: 'Contact Box Heading (Black Box)', type: 'text' },
+      { key: 'officeName', label: 'Contact Box Campus / Organization', type: 'text' },
+      { key: 'officeAddress', label: 'Contact Box Address', type: 'text' },
       { key: 'contactEmail', label: 'Contact / DPO Email (optional)', type: 'text' },
     ],
   },
@@ -560,6 +563,9 @@ const SECTION_FIELDS = {
     type: 'object',
     objectFields: [
       { key: 'label', label: 'Direct Inquiry Box Heading', type: 'text' },
+      { key: 'officeHeading', label: 'Contact Box Heading (Black Box)', type: 'text' },
+      { key: 'officeName', label: 'Contact Box Campus / Organization', type: 'text' },
+      { key: 'officeAddress', label: 'Contact Box Address', type: 'text' },
       { key: 'contactEmail', label: 'Direct Inquiry Email', type: 'text' },
     ],
   },
@@ -872,11 +878,29 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
           }
         } else if (section === 'privacyPolicy' && field === 'contact') {
           const existingContact = pageData.contact || defaultPageData.contact || {}
+          const contactSec = (pageData.sections || []).find((s) => s.id === 'contact' || s.contactEmail) || {}
           rawData = {
             label: existingContact.label || 'Direct Inquiry',
-            contactEmail: existingContact.contactEmail || pageData.contactEmail || 'privacy@uandwelabs.com',
+            officeHeading: existingContact.officeHeading || contactSec.officeHeading || 'OFFICE OF DATA PROTECTION & SOVEREIGNTY',
+            officeName: existingContact.officeName || contactSec.officeName || 'UandWe Labs Engineering Campus',
+            officeAddress: existingContact.officeAddress || contactSec.officeAddress || 'Bengaluru, Karnataka 560001, India',
+            contactEmail: existingContact.contactEmail || contactSec.contactEmail || pageData.contactEmail || 'privacy@uandwelabs.com',
             ...existingContact,
           }
+        } else if (section === 'privacyPolicy' && field === 'sections') {
+          const existingContact = pageData.contact || defaultPageData.contact || {}
+          const baseSections = Array.isArray(rawData) && rawData.length > 0 ? rawData : (defaultPageData.sections || [])
+          rawData = baseSections.map((sec) =>
+            sec?.id === 'contact' || sec?.contactEmail
+              ? {
+                  ...sec,
+                  officeHeading: sec.officeHeading || existingContact.officeHeading || 'OFFICE OF DATA PROTECTION & SOVEREIGNTY',
+                  officeName: sec.officeName || existingContact.officeName || 'UandWe Labs Engineering Campus',
+                  officeAddress: sec.officeAddress || existingContact.officeAddress || 'Bengaluru, Karnataka 560001, India',
+                  contactEmail: sec.contactEmail || existingContact.contactEmail || pageData.contactEmail || 'privacy@uandwelabs.com',
+                }
+              : sec
+          )
         } else if (section === 'termsOfService' && field === 'contact') {
           const existingContact = pageData.contact || defaultPageData.contact || {}
           rawData = {
@@ -1690,9 +1714,35 @@ export default function App() {
         if (data?.contactPhone) pageObj.contactPhone = data.contactPhone
         if (data?.officeAddress) pageObj.officeAddress = data.officeAddress
       }
-      // Synchronize contact emails
+      // Synchronize contact emails and black contact box fields
       if (section === 'privacyPolicy' && field === 'contact') {
         if (data?.contactEmail) pageObj.contactEmail = data.contactEmail
+        if (Array.isArray(pageObj.sections)) {
+          pageObj.sections = pageObj.sections.map((sec) =>
+            sec?.id === 'contact' || sec?.contactEmail
+              ? {
+                  ...sec,
+                  ...(data?.officeHeading !== undefined ? { officeHeading: data.officeHeading } : {}),
+                  ...(data?.officeName !== undefined ? { officeName: data.officeName } : {}),
+                  ...(data?.officeAddress !== undefined ? { officeAddress: data.officeAddress } : {}),
+                  ...(data?.contactEmail ? { contactEmail: data.contactEmail } : {}),
+                }
+              : sec
+          )
+        }
+      }
+      if (section === 'privacyPolicy' && field === 'sections' && Array.isArray(data)) {
+        const contactSec = data.find((sec) => sec?.id === 'contact' || sec?.contactEmail)
+        if (contactSec) {
+          if (!pageObj.contact) pageObj.contact = {}
+          if (contactSec.officeHeading !== undefined) pageObj.contact.officeHeading = contactSec.officeHeading
+          if (contactSec.officeName !== undefined) pageObj.contact.officeName = contactSec.officeName
+          if (contactSec.officeAddress !== undefined) pageObj.contact.officeAddress = contactSec.officeAddress
+          if (contactSec.contactEmail) {
+            pageObj.contact.contactEmail = contactSec.contactEmail
+            pageObj.contactEmail = contactSec.contactEmail
+          }
+        }
       }
       if (section === 'termsOfService' && field === 'contact') {
         if (data?.contactEmail) pageObj.contactEmail = data.contactEmail
