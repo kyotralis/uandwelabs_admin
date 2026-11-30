@@ -983,7 +983,11 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
   const updateArrayItem = (idx, key, value) => {
     if (Array.isArray(localData)) {
       const updated = [...localData]
-      updated[idx] = { ...updated[idx], [key]: value }
+      updated[idx] = {
+        ...updated[idx],
+        [key]: value,
+        ...(key === 'src' ? { thumb: value } : {}),
+      }
       setLocalData(updated)
     }
   }
@@ -1181,7 +1185,7 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
                           const prevUrl = localData?.[0]?.src || null
                           const res = await uploadMedia(file, prevUrl)
                           if (res.success) {
-                            const updated = localData.map(it => ({ ...it, src: res.path }))
+                            const updated = localData.map(it => ({ ...it, src: res.path, thumb: res.path }))
                             setLocalData(updated)
                             showToast('Uploaded to Cloudinary once and applied to all slides!', 'success')
                           }
@@ -1225,7 +1229,11 @@ function SectionEditorModal({ isOpen, onClose, section, field, label, cms, onUpd
                         const isImageField = f.type === 'image'
                         const handleApplyToAll = isImageField && item[f.key] ? () => {
                           const src = item[f.key]
-                          const updated = localData.map(it => ({ ...it, [f.key]: src }))
+                          const updated = localData.map(it => ({
+                            ...it,
+                            [f.key]: src,
+                            ...(f.key === 'src' ? { thumb: src } : {}),
+                          }))
                           setLocalData(updated)
                           showToast(`Applied photo to all ${localData.length} slides!`, 'success')
                         } : null
