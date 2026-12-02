@@ -690,6 +690,110 @@ export default function HomeEditor({ cms, setCms, onOpenMediaPicker }) {
           ))}
         </div>
       </div>
+
+      {/* SECTION 5: START A CONVERSATION (CONTACT SECTION) */}
+      <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6">
+        <div className="pb-4 border-b border-neutral-800">
+          <h2 className="text-lg font-bold text-white flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-neutral-400" />
+            <span>Start a Conversation (Contact Section)</span>
+          </h2>
+          <p className="text-xs text-neutral-400">Heading, description, form labels/placeholders, CTA label, and direct delivery inbox.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Section Heading</label>
+            <input
+              type="text"
+              value={home.contactSection?.title ?? 'Start a Conversation.'}
+              onChange={(e) => updateNestedField('contactSection', 'title', e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-700 rounded-xl p-2.5 text-sm text-white font-bold"
+            />
+          </div>
+          <div>
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Direct Delivery Email</label>
+            <input
+              type="email"
+              value={home.contactSection?.recipientEmail ?? 'recruit@uandwelabs.com'}
+              onChange={(e) => updateNestedField('contactSection', 'recipientEmail', e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-700 rounded-xl p-2.5 text-xs text-neutral-200 font-mono"
+            />
+          </div>
+          <div className="md:col-span-2">
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Description</label>
+            <textarea
+              rows={2}
+              value={home.contactSection?.subtitle ?? 'Have a question, enterprise partnership proposal, or research inquiry? Connect directly with our engineering office in Bengaluru.'}
+              onChange={(e) => updateNestedField('contactSection', 'subtitle', e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-700 rounded-xl p-2.5 text-xs text-neutral-200"
+            />
+          </div>
+          <div>
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Name Field Label</label>
+            <input
+              type="text"
+              value={home.contactSection?.nameLabel ?? 'Your Name'}
+              onChange={(e) => updateNestedField('contactSection', 'nameLabel', e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-700 rounded-xl p-2.5 text-xs text-white"
+            />
+          </div>
+          <div>
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Name Placeholder</label>
+            <input
+              type="text"
+              value={home.contactSection?.namePlaceholder ?? 'e.g. Aarav Nair'}
+              onChange={(e) => updateNestedField('contactSection', 'namePlaceholder', e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-700 rounded-xl p-2.5 text-xs text-neutral-300"
+            />
+          </div>
+          <div>
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Email Field Label</label>
+            <input
+              type="text"
+              value={home.contactSection?.inputEmailLabel ?? 'Your Email'}
+              onChange={(e) => updateNestedField('contactSection', 'inputEmailLabel', e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-700 rounded-xl p-2.5 text-xs text-white"
+            />
+          </div>
+          <div>
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Email Placeholder</label>
+            <input
+              type="text"
+              value={home.contactSection?.emailPlaceholder ?? 'you@organization.com'}
+              onChange={(e) => updateNestedField('contactSection', 'emailPlaceholder', e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-700 rounded-xl p-2.5 text-xs text-neutral-300"
+            />
+          </div>
+          <div>
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Message Field Label</label>
+            <input
+              type="text"
+              value={home.contactSection?.messageLabel ?? 'How Can We Help?'}
+              onChange={(e) => updateNestedField('contactSection', 'messageLabel', e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-700 rounded-xl p-2.5 text-xs text-white"
+            />
+          </div>
+          <div>
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Submit Button Text</label>
+            <input
+              type="text"
+              value={home.contactSection?.submitBtn ?? 'Connect With Us'}
+              onChange={(e) => updateNestedField('contactSection', 'submitBtn', e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-700 rounded-xl p-2.5 text-xs text-white font-semibold"
+            />
+          </div>
+          <div className="md:col-span-2">
+            <label className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">Message Placeholder</label>
+            <input
+              type="text"
+              value={home.contactSection?.messagePlaceholder ?? 'Tell us briefly about your project, timeline, or question...'}
+              onChange={(e) => updateNestedField('contactSection', 'messagePlaceholder', e.target.value)}
+              className="w-full bg-neutral-950 border border-neutral-700 rounded-xl p-2.5 text-xs text-neutral-300"
+            />
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
