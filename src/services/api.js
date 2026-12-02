@@ -6,31 +6,6 @@ const API_BASE = '/api/cms'
 const LOCAL_API = 'http://localhost:5001/api/cms'
 const DIRECT_API = 'https://uandwelabs-backend.vercel.app/api/cms'
 
-const CMS_CACHE_KEY = 'uandwe_cms_cache'
-
-export function getCachedCms() {
-  if (typeof window !== 'undefined') {
-    try {
-      const cached = localStorage.getItem(CMS_CACHE_KEY)
-      if (cached) {
-        const parsed = JSON.parse(cached)
-        if (parsed && typeof parsed === 'object') {
-          return deepMerge(DEFAULT_CMS_DATA, parsed)
-        }
-      }
-    } catch {}
-  }
-  return null
-}
-
-export function cacheCmsLocally(data) {
-  if (typeof window !== 'undefined' && data) {
-    try {
-      localStorage.setItem(CMS_CACHE_KEY, JSON.stringify(data))
-    } catch {}
-  }
-}
-
 export function deepMerge(target, source) {
   if (!source || typeof source !== 'object') return target
   const result = Array.isArray(target) ? [...target] : { ...target }
@@ -66,8 +41,11 @@ export function deepMerge(target, source) {
 }
 
 export async function fetchCms() {
-  const localCached = getCachedCms()
-  const baseSeed = localCached ? localCached : DEFAULT_CMS_DATA
+  if (typeof window !== 'undefined') {
+    try {
+      localStorage.removeItem('uandwe_cms_cache')
+    } catch {}
+  }
 
   const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
   const endpoints = [API_BASE]
@@ -77,26 +55,23 @@ export async function fetchCms() {
   for (const ep of endpoints) {
     try {
       const res = await fetch(ep, {
+        cache: 'no-store',
         headers: { Accept: 'application/json' },
       })
       if (!res.ok) continue
       const json = await res.json()
       if (json.success && json.data) {
         const serverData = deepMerge(DEFAULT_CMS_DATA, json.data)
-        cacheCmsLocally(serverData)
         return { success: true, data: serverData, source: json.source }
       }
     } catch { }
   }
 
-  return { success: !!localCached, data: baseSeed }
+  return { success: false, data: DEFAULT_CMS_DATA }
 }
 
 export async function saveCms(data, passcode = 'uandwe2026') {
-  // 1. Immediately cache locally so refresh NEVER loses changes
-  cacheCmsLocally(data)
-
-  // 2. Broadcast to open preview tabs for instant zero-latency UI update
+  // 1. Broadcast to open preview tabs for instant zero-latency UI update
   if (typeof window !== 'undefined' && typeof BroadcastChannel !== 'undefined') {
     try {
       const ch = new BroadcastChannel(BROADCAST_CHANNEL)
