@@ -11,6 +11,7 @@ import SectionEditorModal from './components/SectionEditorModal'
 export default function App() {
   const [cms, setCms] = useState(() => DEFAULT_CMS_DATA)
   const cmsRef = useRef(cms)
+  const cmsLoadedFromServerRef = useRef(false)
   useEffect(() => {
     cmsRef.current = cms
   }, [cms])
@@ -148,8 +149,20 @@ export default function App() {
             (item) => !item.title?.toLowerCase().includes('biomimetic')
           )
         }
+        if (res.success) {
+          cmsLoadedFromServerRef.current = true
+          cmsRef.current = res.data
+        }
         if (!editorOpenRef.current) {
           setCms(res.data)
+        }
+        if (res.success) {
+          try {
+            iframeRef.current?.contentWindow?.postMessage({
+              type: 'CMS_UPDATE',
+              cms: res.data,
+            }, '*')
+          } catch {}
         }
         setServerOnline(!!res.success)
         if (showToastOnConnect) {
@@ -185,7 +198,7 @@ export default function App() {
       // Admin check: iframe asking if it's in admin mode
       if (e.data?.type === 'ADMIN_CHECK') {
         iframeRef.current?.contentWindow?.postMessage({ type: 'ADMIN_ACTIVATE' }, '*')
-        if (cmsRef.current) {
+        if (cmsLoadedFromServerRef.current && cmsRef.current) {
           iframeRef.current?.contentWindow?.postMessage({
             type: 'CMS_UPDATE',
             cms: cmsRef.current,
@@ -232,7 +245,7 @@ export default function App() {
   const handleIframeLoad = () => {
     setTimeout(() => {
       iframeRef.current?.contentWindow?.postMessage({ type: 'ADMIN_ACTIVATE' }, '*')
-      if (cmsRef.current) {
+      if (cmsLoadedFromServerRef.current && cmsRef.current) {
         iframeRef.current?.contentWindow?.postMessage({
           type: 'CMS_UPDATE',
           cms: cmsRef.current,
