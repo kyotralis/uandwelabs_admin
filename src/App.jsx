@@ -133,10 +133,14 @@ export default function App() {
   }, [editorOpen, editSection, editField, editLabel])
 
   const iframeRef = useRef(null)
-
-  // Load CMS data on mount & check URL params for direct edit trigger
+  const editorOpenRef = useRef(editorOpen)
   useEffect(() => {
-    async function load() {
+    editorOpenRef.current = editorOpen
+  }, [editorOpen])
+
+  // Load CMS data on mount, keep synced on window focus (when not editing), & check URL params
+  useEffect(() => {
+    async function load(showToastOnConnect = false) {
       const res = await fetchCms()
       if (res?.data) {
         if (res.data?.aura?.gallery) {
@@ -144,14 +148,24 @@ export default function App() {
             (item) => !item.title?.toLowerCase().includes('biomimetic')
           )
         }
-        setCms(res.data)
+        if (!editorOpenRef.current) {
+          setCms(res.data)
+        }
         setServerOnline(!!res.success)
-        if (res.success) showToast('Connected to Backend on Port 5001', 'success')
-        else showToast('Backend offline — using cached data', 'info')
+        if (showToastOnConnect) {
+          if (res.success) showToast('Connected to Backend on Port 5001', 'success')
+          else showToast('Backend offline — using cached data', 'info')
+        }
       }
     }
-    load()
+    load(true)
 
+    const handleFocus = () => load(false)
+    window.addEventListener('focus', handleFocus)
+    return () => window.removeEventListener('focus', handleFocus)
+  }, [])
+
+  useEffect(() => {
     // Check if opened directly with target section to edit
     const params = new URLSearchParams(window.location.search)
     const sec = params.get('section')
@@ -406,18 +420,41 @@ export default function App() {
       }, '*')
     } catch {}
 
-    // 2. Persist to backend
+    // 2. Persist to backend (merge onto latest server state so stale tabs never overwrite other sections)
     setIsSaving(true)
     showToast('Saving changes...', 'info')
     try {
-      const res = await saveCms(updated)
+      let payloadToSave = updated
+      try {
+        const latest = await fetchCms()
+        if (latest?.success && latest.data) {
+          const fresh = { ...latest.data }
+          if (section === 'blogs') {
+            fresh.blogs = updated.blogs
+          } else if (section === 'careers') {
+            fresh.careers = updated.careers
+          } else {
+            fresh[section] = updated[section]
+          }
+          if (section === 'home' && field === 'board') {
+            fresh.aura = { ...(fresh.aura || {}), board: updated.aura?.board }
+          }
+          if (section === 'aura' && field === 'board') {
+            fresh.home = { ...(fresh.home || {}), board: updated.home?.board }
+          }
+          payloadToSave = fresh
+          setCms(fresh)
+        }
+      } catch {}
+
+      const res = await saveCms(payloadToSave)
       if (res?.success) {
         setServerOnline(true)
         setLastSaved(new Date().toLocaleTimeString())
         showToast('Changes saved and live!', 'success')
 
         // Send fresh CMS data to iframe
-        iframeRef.current?.contentWindow?.postMessage({ type: 'CMS_UPDATE', cms: updated }, '*')
+        iframeRef.current?.contentWindow?.postMessage({ type: 'CMS_UPDATE', cms: payloadToSave }, '*')
       } else {
         throw new Error(res?.error || 'Save failed')
       }
