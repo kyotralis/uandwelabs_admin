@@ -53,10 +53,14 @@ export async function fetchCms() {
   if (!endpoints.includes(DIRECT_API)) endpoints.push(DIRECT_API)
 
   for (const ep of endpoints) {
+    const isLocalEp = ep.startsWith('/') || ep.includes('localhost') || ep.includes('127.0.0.1')
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
+    const timer = controller ? setTimeout(() => controller.abort(), isLocalEp ? 1200 : 6000) : null
     try {
       const res = await fetch(ep, {
         cache: 'no-store',
         headers: { Accept: 'application/json' },
+        signal: controller?.signal,
       })
       if (!res.ok) continue
       const json = await res.json()
@@ -64,7 +68,10 @@ export async function fetchCms() {
         const serverData = deepMerge(DEFAULT_CMS_DATA, json.data)
         return { success: true, data: serverData, source: json.source }
       }
-    } catch { }
+    } catch {
+    } finally {
+      if (timer) clearTimeout(timer)
+    }
   }
 
   return { success: false, data: DEFAULT_CMS_DATA }
