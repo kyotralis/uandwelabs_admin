@@ -80,6 +80,13 @@ export const SECTION_FIELDS = {
     ],
   },
 
+  'settings.blogsHero': {
+    type: 'object',
+    objectFields: [
+      { key: 'image', label: 'Hero Background Image', type: 'image' },
+    ],
+  },
+
   // DARA PAGE
   'dara.heroSlides': {
     type: 'array',
@@ -121,6 +128,7 @@ export const SECTION_FIELDS = {
     type: 'array',
     itemFields: [
       { key: 'title', label: 'Pillar Title', type: 'text' },
+      { key: 'tagline', label: 'Tagline', type: 'text' },
       { key: 'desc', label: 'Description', type: 'textarea' },
     ],
   },
