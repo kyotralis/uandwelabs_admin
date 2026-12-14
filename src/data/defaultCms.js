@@ -13,9 +13,9 @@ export const DEFAULT_CMS_DATA = {
       "twitter": "https://x.com/uandwelabs"
     },
     "footerTagline": "We bridge generative intelligence, environmental physics, and precision engineering to design sustainable, future-ready realities.",
-    "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505972/uandwelabs/cms/logo_1795505971242.png",
+    "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795773856/uandwelabs/cms/uandwe_logo_1795773854042.png",
     "header": {
-      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505972/uandwelabs/cms/logo_1795505971242.png",
+      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795773856/uandwelabs/cms/uandwe_logo_1795773854042.png",
       "companyName": "UANDWE Labs",
       "regionText": "India",
       "signInText": "Sign In",
@@ -31,7 +31,7 @@ export const DEFAULT_CMS_DATA = {
       "buttonText": "Explore Open Careers"
 },
     "footer": {
-      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505972/uandwelabs/cms/logo_1795505971242.png",
+      "logo": "https://res.cloudinary.com/fukpn05e/image/upload/v1795773856/uandwelabs/cms/uandwe_logo_1795773854042.png",
       "companyName": "UANDWE Labs",
       "footerTagline": "We bridge generative intelligence, environmental physics, and precision engineering to design sustainable, future-ready realities.",
       "copyrightText": "© 2026 uandwelabs. All rights reserved.",
@@ -41,6 +41,9 @@ export const DEFAULT_CMS_DATA = {
       "contactEmail": "contact@uandwelabs.com",
       "contactPhone": "+91 80 4123 4567",
       "officeAddress": "Bengaluru Innovation Corridor, Karnataka, India"
+    },
+    "blogsHero": {
+      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1796203091/uandwelabs/cms/blogs_hero_1796203085963.webp"
     }
   },
   "home": {
@@ -79,8 +82,8 @@ export const DEFAULT_CMS_DATA = {
       {
         "id": "tomorrow-starts-today",
         "category": "Physical AI & Edge Vision",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014211/uandwelabs/cms/aura-hero-smart-city-right_1796014209658.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014211/uandwelabs/cms/aura-hero-smart-city-right_1796014209658.jpg",
         "alt": "Tomorrow Starts with What We Build Today - Aura Physical AI & Autonomous Edge Vision",
         "headline": "Tomorrow Starts with What We Build Today.",
         "tagline": "Products with a clear purpose",
@@ -296,6 +299,18 @@ export const DEFAULT_CMS_DATA = {
       "subtitle": "Physical AI",
       "description": "Smart cameras and vehicle analytics powered by edge AI—delivering real-time visibility, threat detection, and proactive security.",
       "buttonText": "EXPLORE AURA"
+    },
+    "contactSection": {
+      "title": "Start a Conversation.",
+      "subtitle": "Have a question, enterprise partnership proposal, or research inquiry? Connect directly with our engineering office in Bengaluru.",
+      "nameLabel": "Your Name",
+      "namePlaceholder": "e.g. Aarav Nair",
+      "inputEmailLabel": "Your Email",
+      "emailPlaceholder": "you@organization.com",
+      "messageLabel": "How Can We Help?",
+      "messagePlaceholder": "Tell us briefly about your project, timeline, or question...",
+      "submitBtn": "Connect With Us",
+      "recipientEmail": "recruit@uandwelabs.com"
     }
   },
   "aura": {
@@ -320,8 +335,8 @@ export const DEFAULT_CMS_DATA = {
     "boardSlides": [
       {
         "id": "aura-lpr",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772172/uandwelabs/cms/aura-expressway-lpr_1795772170091.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772172/uandwelabs/cms/aura-expressway-lpr_1795772170091.jpg",
         "alt": "AURA LPR - AI-powered license plate recognition and vehicle identification",
         "title": "AURA LPR",
         "subtitle": "AI-powered license plate recognition and vehicle identification",
@@ -342,8 +357,8 @@ export const DEFAULT_CMS_DATA = {
       },
       {
         "id": "aura-vision",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433119/uandwelabs/cms/aura_1_1795433117743.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433119/uandwelabs/cms/aura_1_1795433117743.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772189/uandwelabs/cms/aura-metro-boulevard_1795772173632.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772189/uandwelabs/cms/aura-metro-boulevard_1795772173632.jpg",
         "alt": "AURA VISION - Intelligent cameras with real-time AI detection",
         "title": "AURA VISION",
         "subtitle": "Intelligent cameras with real-time AI detection",
@@ -364,8 +379,8 @@ export const DEFAULT_CMS_DATA = {
       },
       {
         "id": "aura-sentinel",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433121/uandwelabs/cms/aura_sentinel_ladybug_1795433118929.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433121/uandwelabs/cms/aura_sentinel_ladybug_1795433118929.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014734/uandwelabs/cms/aura-sentinel-mountain_1796014732667.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014734/uandwelabs/cms/aura-sentinel-mountain_1796014732667.jpg",
         "alt": "AURA SENTINEL - Autonomous edge node for perimeter defense",
         "title": "AURA SENTINEL",
         "subtitle": "Autonomous edge node for high-speed perimeter defense",
@@ -394,8 +409,8 @@ export const DEFAULT_CMS_DATA = {
         "subtitle": "Deterministic 128-TOPS neural inferencing directly inside hardened optical sensor nodes. Sub-millisecond vehicle tracking across 6 expressway lanes with zero cloud egress.",
         "desc": "Deterministic 128-TOPS neural inferencing directly inside hardened optical sensor nodes. Sub-millisecond vehicle tracking across 6 expressway lanes with zero cloud egress.",
         "ctaText": "Request Pilot Demo",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg"
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1796984149/uandwelabs/cms/aura-highway-lpr-bokeh_1796984146852.webp",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1796984149/uandwelabs/cms/aura-highway-lpr-bokeh_1796984146852.webp"
       },
       {
         "id": "perimeter-mesh",
@@ -405,8 +420,8 @@ export const DEFAULT_CMS_DATA = {
         "subtitle": "Autonomous multi-node target handoff tracks human and vehicular vectors over 350 meters with zero blind spots, micro-lux night optics, and predictive intrusion alerts.",
         "desc": "Autonomous multi-node target handoff tracks human and vehicular vectors over 350 meters with zero blind spots, micro-lux night optics, and predictive intrusion alerts.",
         "ctaText": "Request Pilot Demo",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433127/uandwelabs/cms/hero_aura_highway_lpr_1795433125508.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433127/uandwelabs/cms/hero_aura_highway_lpr_1795433125508.jpg"
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1796015119/uandwelabs/cms/aura-perimeter-corridor_1796015117510.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1796015119/uandwelabs/cms/aura-perimeter-corridor_1796015117510.jpg"
       },
       {
         "id": "campus-checkpoint",
@@ -416,8 +431,8 @@ export const DEFAULT_CMS_DATA = {
         "subtitle": "Raw video never exits the camera node. FIPS 140-2 Level 3 armored cryptography and hardware root-of-trust ensure permanent physical security and absolute data sovereignty.",
         "desc": "Raw video never exits the camera node. FIPS 140-2 Level 3 armored cryptography and hardware root-of-trust ensure permanent physical security and absolute data sovereignty.",
         "ctaText": "Request Pilot Demo",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433119/uandwelabs/cms/aura_1_1795433117743.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433119/uandwelabs/cms/aura_1_1795433117743.jpg"
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772206/uandwelabs/cms/aura-metro-dusk-avenue_1795772203540.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772206/uandwelabs/cms/aura-metro-dusk-avenue_1795772203540.jpg"
       }
     ],
     "gallery": [
@@ -425,13 +440,13 @@ export const DEFAULT_CMS_DATA = {
         "id": "aura-gal-1",
         "title": "Multilane Highway LPR",
         "desc": "Real-time optical character and vehicle identification at speeds up to 180 km/h with sub-millisecond precision.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772209/uandwelabs/cms/aura-traffic-avenue-pole_1795772207274.jpg"
       },
       {
         "id": "aura-gal-2",
         "title": "350M Perimeter Mesh",
         "desc": "Multi-camera spatial target handoff detects and tracks perimeter vectors across 350 meters with zero blind spots.",
-        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433121/uandwelabs/cms/aura_sentinel_ladybug_1795433118929.jpg"
+        "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1796015455/uandwelabs/cms/aura-perimeter-350m-ringroad_1796015453516.jpg"
       }
     ],
     "architectureTitle": "The Architecture of Autonomous Edge Silicon",
@@ -500,7 +515,7 @@ export const DEFAULT_CMS_DATA = {
     "security": {
       "headingLine1": "Zero Cloud Reliance.",
       "headingLine2": "Absolute Sovereignty.",
-      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433127/uandwelabs/cms/hero_aura_highway_lpr_1795433125508.jpg",
+      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1796014211/uandwelabs/cms/aura-hero-smart-city-right_1796014209658.jpg",
       "cards": [
         {
           "id": "security-1",
@@ -523,7 +538,7 @@ export const DEFAULT_CMS_DATA = {
       "line1": "Built for Reliability.",
       "line2": "Engineered for the Edge.",
       "description": "Critical physical infrastructure demands instant, deterministic perception. Aura executes deep intelligence directly where action happens — completely autonomous, completely private.",
-      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433125/uandwelabs/cms/aura_biomimetic_node_1795433123452.jpg"
+      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772172/uandwelabs/cms/aura-expressway-lpr_1795772170091.jpg"
     },
     "cta": {
       "title": "Deploy Edge Silicon on Your Perimeter",
@@ -546,38 +561,50 @@ export const DEFAULT_CMS_DATA = {
       {
         "id": "riverside_skyline",
         "category": "City-Scale Atmospheric Modeling",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433130/uandwelabs/cms/goldenHourRiverside_1795433128934.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433130/uandwelabs/cms/goldenHourRiverside_1795433128934.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505955/uandwelabs/cms/Golden_Hour_Skyline_by_the_Riverside_1795505954604.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505955/uandwelabs/cms/Golden_Hour_Skyline_by_the_Riverside_1795505954604.jpg",
         "headline": "Architecture Meets Physics.",
         "title": "Architecture Meets Physics.",
-        "subtitle": "Diurnal solar ray-casting and microclimate airflow simulation across glass-facade towers.",
-        "desc": "Diurnal solar ray-casting and microclimate airflow simulation across glass-facade towers.",
-        "ctaText": "Schedule Technical Review"
+        "subtitle": "Modeling golden-hour solar glare, thermal heat islands, and lakeside wind corridors across high-rise glass towers and wooded avenues.",
+        "desc": "Modeling golden-hour solar glare, thermal heat islands, and lakeside wind corridors across high-rise glass towers and wooded avenues.",
+        "ctaText": "SCHEDULE SIMULATION"
       },
       {
         "id": "courtyard_windflow",
         "category": "Passive Cross-Ventilation",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433132/uandwelabs/cms/goldenHourWindflow_1795433130713.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433132/uandwelabs/cms/goldenHourWindflow_1795433130713.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505959/uandwelabs/cms/Golden-Hour_Courtyard_Windflow_1795505958136.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505959/uandwelabs/cms/Golden-Hour_Courtyard_Windflow_1795505958136.jpg",
         "headline": "Built for the Breeze.",
         "title": "Built for the Breeze.",
-        "subtitle": "LBM aerodynamic wind solver and passive cross-ventilation across green courtyards.",
-        "desc": "LBM aerodynamic wind solver and passive cross-ventilation across green courtyards.",
-        "ctaText": "Schedule Technical Review"
+        "subtitle": "Simulating natural cross-ventilation, convective pressure drafts, and thermal comfort through tree-lined courtyards and shaded residential terraces.",
+        "desc": "Simulating natural cross-ventilation, convective pressure drafts, and thermal comfort through tree-lined courtyards and shaded residential terraces.",
+        "ctaText": "SCHEDULE SIMULATION"
       },
       {
         "id": "waterway_masterplan",
         "category": "Biophilic Hydrology",
-        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433134/uandwelabs/cms/geminiEcoCourtyard_1795433132756.jpg",
-        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433134/uandwelabs/cms/geminiEcoCourtyard_1795433132756.jpg",
+        "src": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505954/uandwelabs/cms/Gemini_Generated_Image_huaymkhuaymkhuay_1795505953438.jpg",
+        "thumb": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505954/uandwelabs/cms/Gemini_Generated_Image_huaymkhuaymkhuay_1795505953438.jpg",
         "headline": "Water Meets Architecture.",
         "title": "Water Meets Architecture.",
-        "subtitle": "2D shallow water differential hydrology and biophilic cooling for resilient masterplans.",
-        "desc": "2D shallow water differential hydrology and biophilic cooling for resilient masterplans.",
-        "ctaText": "Schedule Technical Review"
+        "subtitle": "Predicting stormwater runoff, waterfront microclimates, and cooling airflow across tiered garden rooftops and green residential waterways.",
+        "desc": "Predicting stormwater runoff, waterfront microclimates, and cooling airflow across tiered garden rooftops and green residential waterways.",
+        "ctaText": "SCHEDULE SIMULATION"
       }
     ],
     "coreTitle": "The Architecture of Innovation",
+    "duality": {
+      "residentialLabel": "Residential Living",
+      "commercialLabel": "Commercial Scale",
+      "resSolarImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505958/uandwelabs/cms/Golden_Hour_Urban_Shadow_Analysis_1795505957033.jpg",
+      "resEarthquakeImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1797247565/uandwelabs/cms/ananda_res_earthquake_1797247564328.webp",
+      "resWindImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505912/uandwelabs/cms/Aerial_Windflow_Over_Residential_Park_1795505909461.jpg",
+      "resFloodImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505968/uandwelabs/cms/Storm-Flooded_Residential_Neighborhood_1795505967704.jpg",
+      "commSolarImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505964/uandwelabs/cms/Modern_Campus_Plaza_with_Dramatic_Shadows_1795505963123.jpg",
+      "commEarthquakeImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1797247563/uandwelabs/cms/ananda_comm_earthquake_1797247561924.webp",
+      "commWindImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505913/uandwelabs/cms/Airflow_Streamlines_Across_a_Modern_Campus_1795505912741.jpg",
+      "commFloodImage": "https://res.cloudinary.com/fukpn05e/image/upload/v1795505966/uandwelabs/cms/Rainy_Corporate_Plaza_Flood_Model_1795505965666.jpg"
+    },
     "features": [
       {
         "id": "ananda-feat-1",
@@ -869,7 +896,7 @@ export const DEFAULT_CMS_DATA = {
       "authorRole": "Edge Silicon Systems Lead",
       "date": "October 15, 2026",
       "readTime": "10 min read",
-      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795433117/uandwelabs/cms/aura_2_1795433115192.jpg",
+      "image": "https://res.cloudinary.com/fukpn05e/image/upload/v1795772172/uandwelabs/cms/aura-expressway-lpr_1795772170091.jpg",
       "tags": [
         "128-TOPS NPU",
         "Highway LPR",
@@ -1227,7 +1254,10 @@ export const DEFAULT_CMS_DATA = {
   "privacyPolicy": {
     "contact": {
     "contactEmail": "privacy@uandwelabs.com",
-    "label": "Direct Inquiry"
+    "label": "Direct Inquiry",
+    "officeHeading": "OFFICE OF DATA PROTECTION & SOVEREIGNTY",
+    "officeName": "UandWe Labs Engineering Campus",
+    "officeAddress": "Bengaluru, Karnataka 560001, India"
 },
   "hero": {
     "titleLine1": "Privacy Policy &",
@@ -1279,6 +1309,9 @@ export const DEFAULT_CMS_DATA = {
       "title": "5. Data Protection Officer & Inquiries",
       "content": "For formal privacy inquiries, cryptographic audits, or data deletion requests, contact our engineering desk at the Office of Data Protection & Sovereignty, Bengaluru, Karnataka, India.",
       "bulletPoints": "",
+      "officeHeading": "OFFICE OF DATA PROTECTION & SOVEREIGNTY",
+      "officeName": "UandWe Labs Engineering Campus",
+      "officeAddress": "Bengaluru, Karnataka 560001, India",
       "contactEmail": "privacy@uandwelabs.com"
     }
   ]
