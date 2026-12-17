@@ -342,7 +342,7 @@ export default function App() {
 
       // Synchronize settings.header with settings.companyName and settings.logo
       if (section === 'settings' && field === 'header') {
-        if (data?.companyName) {
+        if (data?.companyName !== undefined) {
           pageObj.companyName = data.companyName
           if (pageObj.footer) pageObj.footer.companyName = data.companyName
         }
@@ -462,12 +462,14 @@ export default function App() {
 
       const res = await saveCms(payloadToSave)
       if (res?.success) {
+        const syncedData = res.data || payloadToSave
+        setCms(syncedData)
         setServerOnline(true)
         setLastSaved(new Date().toLocaleTimeString())
         showToast('Changes saved and live!', 'success')
 
         // Send fresh CMS data to iframe
-        iframeRef.current?.contentWindow?.postMessage({ type: 'CMS_UPDATE', cms: payloadToSave }, '*')
+        iframeRef.current?.contentWindow?.postMessage({ type: 'CMS_UPDATE', cms: syncedData }, '*')
       } else {
         throw new Error(res?.error || 'Save failed')
       }

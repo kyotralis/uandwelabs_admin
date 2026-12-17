@@ -175,13 +175,13 @@ export default function SectionEditorModal({ isOpen, onClose, section, field, la
           const existingHeader = pageData.header || defaultPageData.header || {}
           const brandLogo = 'https://res.cloudinary.com/fukpn05e/image/upload/v1795773856/uandwelabs/cms/uandwe_logo_1795773854042.png'
           rawData = {
-            companyName: existingHeader.companyName || pageData.companyName || 'UANDWE Labs',
-            regionText: existingHeader.regionText || 'India',
-            signInText: existingHeader.signInText || 'Sign In',
-            navProducts: existingHeader.navProducts || 'Products',
-            navBlogs: existingHeader.navBlogs || 'Blogs',
-            navAbout: existingHeader.navAbout || 'About Us',
-            navCareers: existingHeader.navCareers || 'Careers',
+            companyName: existingHeader.companyName !== undefined ? existingHeader.companyName : (pageData.companyName ?? 'UANDWE Labs'),
+            regionText: existingHeader.regionText !== undefined ? existingHeader.regionText : 'India',
+            signInText: existingHeader.signInText !== undefined ? existingHeader.signInText : 'Sign In',
+            navProducts: existingHeader.navProducts !== undefined ? existingHeader.navProducts : 'Products',
+            navBlogs: existingHeader.navBlogs !== undefined ? existingHeader.navBlogs : 'Blogs',
+            navAbout: existingHeader.navAbout !== undefined ? existingHeader.navAbout : 'About Us',
+            navCareers: existingHeader.navCareers !== undefined ? existingHeader.navCareers : 'Careers',
             ...existingHeader,
             logo: (existingHeader.logo && !/logo_1795505971242|UandWe_Labs_logo_transparent_corners/i.test(existingHeader.logo)) ? existingHeader.logo : brandLogo,
           }
@@ -326,7 +326,9 @@ export default function SectionEditorModal({ isOpen, onClose, section, field, la
 
       setExpandedItem(0)
     }
-  }, [isOpen, cms, section, field, def])
+    // Only re-initialize local draft when modal opens or section/field changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, section, field])
 
   if (!isOpen) return null
 
@@ -358,10 +360,18 @@ export default function SectionEditorModal({ isOpen, onClose, section, field, la
   const updateArrayItem = (idx, key, value) => {
     if (Array.isArray(localData)) {
       const updated = [...localData]
+      const syncHeroAliases =
+        field === 'heroSlides'
+          ? {
+              ...(key === 'headline' ? { title: value } : {}),
+              ...(key === 'subtitle' ? { desc: value } : {}),
+            }
+          : {}
       updated[idx] = {
         ...updated[idx],
         [key]: value,
         ...(key === 'src' ? { thumb: value } : {}),
+        ...syncHeroAliases,
       }
       setLocalData(updated)
     }

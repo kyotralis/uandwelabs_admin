@@ -5,6 +5,7 @@ const BROADCAST_CHANNEL = 'uandwe_cms_sync_channel'
 const API_BASE = '/api/cms'
 const LOCAL_API = 'http://localhost:5001/api/cms'
 const DIRECT_API = 'https://uandwelabs-backend.vercel.app/api/cms'
+let hasLoadedFromLocalBackend = false
 
 export function deepMerge(target, source) {
   if (!source || typeof source !== 'object') return target
@@ -50,12 +51,15 @@ export async function fetchCms() {
   const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
   const endpoints = [API_BASE]
   if (isLocal) endpoints.push(LOCAL_API)
-  if (!endpoints.includes(DIRECT_API)) endpoints.push(DIRECT_API)
+  if (!isLocal || !hasLoadedFromLocalBackend) {
+    if (!endpoints.includes(DIRECT_API)) endpoints.push(DIRECT_API)
+  }
 
   for (const ep of endpoints) {
     const isLocalEp = ep.startsWith('/') || ep.includes('localhost') || ep.includes('127.0.0.1')
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
-    const timer = controller ? setTimeout(() => controller.abort(), isLocalEp ? 1200 : 6000) : null
+    // Allow 9.5s so backend Neo4j queries (8s timeout) never abort prematurely onto fallback endpoints
+    const timer = controller ? setTimeout(() => controller.abort(), 9500) : null
     try {
       const res = await fetch(ep, {
         cache: 'no-store',
@@ -65,6 +69,9 @@ export async function fetchCms() {
       if (!res.ok) continue
       const json = await res.json()
       if (json.success && json.data) {
+        if (isLocal && isLocalEp) {
+          hasLoadedFromLocalBackend = true
+        }
         const serverData = deepMerge(DEFAULT_CMS_DATA, json.data)
         return { success: true, data: serverData, source: json.source }
       }
@@ -107,7 +114,7 @@ export async function saveCms(data, passcode = 'uandwe2026') {
       if (!res.ok) continue
       const json = await res.json()
       if (json.success) {
-        return { success: true, updatedAt: json.updatedAt }
+        return { success: true, updatedAt: json.updatedAt, data: json.data }
       }
     } catch (err) {
       lastError = err
